@@ -25,31 +25,36 @@
           </div>
           <div>
             <p class="text-xs text-gray-500 uppercase font-bold">Total</p>
-            <p class="font-bold">฿{{ order.total_price.toLocaleString() }}</p>
+            <p class="font-bold">฿{{ (order.total_amount || 0).toLocaleString() }}</p>
           </div>
           
           <div :class="getStatusColor(order.status)" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-            {{ order.status }}
+            {{ order.status || 'pending' }}
           </div>
         </div>
 
         <div class="p-6">
-          <div v-for="(item, index) in order.items" :key="index" class="flex gap-4 mb-4 last:mb-0">
-            <div class="w-16 h-16 bg-gray-100 rounded-md overflow-hidden flex-shrink-0">
-              <img :src="item.image_url" class="w-full h-full object-cover" />
+          <div v-if="order.items && order.items.length > 0">
+            <div v-for="(item, index) in order.items" :key="index" class="flex gap-4 mb-4 last:mb-0">
+              <div class="w-16 h-16 bg-gray-100 rounded-md overflow-hidden flex-shrink-0">
+                <img :src="item.image_url" class="w-full h-full object-cover" />
+              </div>
+              
+              <div class="flex-1">
+                <h4 class="font-bold text-sm">{{ item.name }}</h4>
+                <p class="text-xs text-gray-500">Size: US {{ item.size }}</p>
+                <p class="text-sm font-medium mt-1">฿{{ (item.price || 0).toLocaleString() }}</p>
+              </div>
             </div>
-            
-            <div class="flex-1">
-              <h4 class="font-bold text-sm">{{ item.name }}</h4>
-              <p class="text-xs text-gray-500">Size: US {{ item.size }}</p>
-              <p class="text-sm font-medium mt-1">฿{{ item.price.toLocaleString() }}</p>
-            </div>
+          </div>
+          <div v-else class="text-gray-400 text-sm italic">
+            ไม่มีรายละเอียดสินค้า
           </div>
         </div>
 
         <div v-if="order.status === 'pending'" class="px-6 pb-6 text-right">
              <nuxt-link 
-               :to="`/payment?amount=${order.total_price}&order_id=${order.id}`"
+               :to="`/payment?amount=${order.total_amount}&order_id=${order.id}`"
                class="inline-block bg-black text-white text-sm px-6 py-2 rounded-full font-bold hover:bg-gray-800 transition"
              >
                ชำระเงินตอนนี้
@@ -63,9 +68,10 @@
 
 <script>
 export default {
-  // บังคับล็อกอิน
-  middleware({ store, redirect }) {
-    if (!store.$supabase.auth.getUser()) {
+  // แก้ไข middleware: ใช้ getUser() แบบ async ใน middleware (หรือเช็คผ่าน store)
+  async middleware({ $supabase, redirect }) {
+    const { data: { user } } = await $supabase.auth.getUser()
+    if (!user) {
       return redirect('/login')
     }
   },
@@ -76,37 +82,35 @@ export default {
   },
   async fetch() {
     try {
-      // ดึงข้อมูล User
       const { data: { user } } = await this.$supabase.auth.getUser()
       if (!user) return
 
-      // ดึงออเดอร์ของ User คนนี้ (เรียงจากใหม่ไปเก่า)
+      // ดึงออเดอร์ (หมายเหตุ: ถ้าคุณมีตาราง order_items ต้องทำ Relation เพิ่ม)
       const { data, error } = await this.$supabase
         .from('orders')
-        .select('*')
+        .select('*') // หากมีรายละเอียดสินค้าในอีกตาราง ให้ใช้ '*, order_items(*)'
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
 
       if (error) throw error
-      this.orders = data
+      this.orders = data || []
 
     } catch (error) {
-      console.error(error)
+      console.error('Fetch Orders Error:', error)
     }
   },
   methods: {
-    // แปลงวันที่ให้สวยงาม
     formatDate(dateString) {
+      if (!dateString) return '-'
       const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }
       return new Date(dateString).toLocaleDateString('en-US', options)
     },
-    // เลือกสีป้ายสถานะ
     getStatusColor(status) {
       switch (status) {
-        case 'paid': return 'bg-green-100 text-green-800'     // จ่ายแล้ว: สีเขียว
-        case 'shipped': return 'bg-blue-100 text-blue-800'    // ส่งแล้ว: สีฟ้า
-        case 'pending': return 'bg-yellow-100 text-yellow-800' // รอจ่าย: สีเหลือง
-        case 'cancelled': return 'bg-red-100 text-red-800'    // ยกเลิก: สีแดง
+        case 'paid': return 'bg-green-100 text-green-800'
+        case 'shipped': return 'bg-blue-100 text-blue-800'
+        case 'pending': return 'bg-yellow-100 text-yellow-800'
+        case 'cancelled': return 'bg-red-100 text-red-800'
         default: return 'bg-gray-100 text-gray-800'
       }
     }

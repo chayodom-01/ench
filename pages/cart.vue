@@ -50,9 +50,13 @@
           <span class="text-xl font-bold">฿{{ totalPrice.toLocaleString() }}</span>
         </div>
         
-        <nuxt-link to="/checkout" class="block w-full bg-black text-white text-center py-4 rounded-full font-bold hover:bg-gray-800 transition">
-          Checkout
-        </nuxt-link>
+        <button 
+          @click="handleCheckout"
+          :disabled="loading"
+          class="block w-full bg-black text-white text-center py-4 rounded-full font-bold hover:bg-gray-800 transition disabled:bg-gray-400"
+        >
+          {{ loading ? 'Processing...' : 'Checkout' }}
+        </button>
       </div>
 
     </div>
@@ -61,8 +65,16 @@
 
 <script>
 export default {
+  data() {
+    return {
+      loading: false
+    }
+  },
+  // เพิ่มส่วนนี้: เพื่อให้ตะกร้าอัปเดตข้อมูลล่าสุดจาก Database เมื่อเข้าหน้านี้
+  async mounted() {
+    await this.$store.dispatch('cart/fetchCart')
+  },
   computed: {
-    // ดึงข้อมูลจาก Vuex มาใช้ง่ายๆ
     cartItems() {
       return this.$store.state.cart.items
     },
@@ -71,8 +83,50 @@ export default {
     }
   },
   methods: {
-    removeItem(index) {
-      this.$store.dispatch('cart/removeItem', index)
+    // แก้ไข: ใช้ async/await เพื่อความชัวร์ว่าลบเสร็จก่อนทำอย่างอื่น
+    async removeItem(index) {
+      await this.$store.dispatch('cart/removeItem', index)
+    },
+    
+    async handleCheckout() {
+      if (this.cartItems.length === 0) return
+      
+      this.loading = true
+      try {
+        const { data: { user }, error: userError } = await this.$supabase.auth.getUser()
+        
+        if (userError || !user) {
+          alert('กรุณาเข้าสู่ระบบก่อนสั่งซื้อ')
+          this.$router.push('/login')
+          return
+        }
+
+        // 1. บันทึกข้อมูลลงตาราง orders
+      const { error: orderError } = await this.$supabase
+  .from('orders')
+  .insert([
+    {
+      user_id: user.id, // ค่านี้ต้องตรงกับ auth.uid() ของคนที่ Login อยู่
+      total_amount: this.totalPrice,
+      status: 'pending'
+    }
+  ])
+
+        if (orderError) throw orderError
+
+        // 2. เคลียร์ตะกร้า (Action นี้จะไปลบทั้งใน DB และ Vuex State)
+        await this.$store.dispatch('cart/clearCart')
+
+        // 3. แจ้งเตือนและย้ายหน้า
+        alert('สั่งซื้อสำเร็จ!')
+        this.$router.push('/orders') // หรือหน้าประวัติการสั่งซื้อ
+
+      } catch (error) {
+        console.error('Checkout Error:', error)
+        alert('เกิดข้อผิดพลาด: ' + error.message)
+      } finally {
+        this.loading = false
+      }
     }
   }
 }

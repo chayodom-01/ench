@@ -45,35 +45,36 @@ export default {
     }
   },
   methods: {
-    async handleLogin() {
-      this.loading = true
-      try {
-        const { data, error } = await this.$supabase.auth.signInWithPassword({
-          email: this.email,
-          password: this.password
-        })
+   async handleLogin() {
+  this.loading = true
+  try {
+    const { data, error } = await this.$supabase.auth.signInWithPassword({
+      email: this.email,
+      password: this.password
+    })
 
-        if (error) throw error
+    if (error) throw error
 
-        this.$swal.fire({
-          icon: 'success',
-          title: 'Login Successful',
-          showConfirmButton: false,
-          timer: 1500
-        })
-        
-        this.$router.push('/')
+    // --- เพิ่มส่วนนี้เข้าไป ---
+    // ดึงข้อมูลตะกร้าของ User คนนี้มาใส่ Vuex ทันทีหลังจาก Login สำเร็จ
+    await this.$store.dispatch('cart/fetchCart') 
+    // -----------------------
 
-      } catch (error) {
-        this.$swal.fire({
-          icon: 'error',
-          title: 'Login Failed',
-          text: error.message
-        })
-      } finally {
-        this.loading = false
-      }
-    }
+    this.$swal.fire({
+      icon: 'success',
+      title: 'Login Successful',
+      showConfirmButton: false,
+      timer: 1500
+    })
+    
+    this.$router.push('/')
+
+  } catch (error) {
+    // ... error handling
+  } finally {
+    this.loading = false
+  }
+}
   }
 }
 </script>

@@ -4,24 +4,24 @@
     <header class="relative h-[500px] flex items-center justify-center overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1600&q=80" 
+          src="https://i.ytimg.com/vi/jXxK0fflpGw/maxresdefault.jpg" 
           class="w-full h-full object-cover filter brightness-50"
         />
       </div>
       
       <div class="relative z-10 text-center text-white px-4">
-        <span class="block text-sm md:text-base tracking-[0.2em] mb-4 text-gray-300 uppercase">New Collection 2026</span>
+        <span class="block text-sm md:text-base tracking-[0.2em] mb-4 text-gray-300 uppercase">ปลาท่องโก๋เจ้าเด็ด</span>
         <h2 class="text-5xl md:text-7xl font-black mb-6 uppercase tracking-tight drop-shadow-xl">
-          Street <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-red-500">Soul.</span>
+          โก๋<span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-red-500">หน้ามอ</span>
         </h2>
         <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-lg mx-auto font-light">
-          ปลดปล่อยตัวตนผ่านรองเท้าสนีกเกอร์รุ่น Limited Edition ที่ออกแบบมาเพื่อคุณโดยเฉพาะ
+          แทนคำขอบคุณด้วยความอร่อย
         </p>
         <button 
           @click="$el.querySelector('main').scrollIntoView({ behavior: 'smooth' })"
           class="bg-white text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 hover:scale-105 transition duration-300 shadow-lg"
         >
-          ช้อปสินค้าใหม่
+          สั่งอาหาร
         </button>
       </div>
     </header>
@@ -61,35 +61,35 @@
     <main class="container mx-auto px-4 py-16">
       <section id="category-section" class="mb-24">
         <div class="flex items-center justify-between mb-10">
-            <h3 class="text-4xl font-black uppercase">Categories</h3>
-            <p class="text-gray-400 text-sm hidden md:block">SELECT YOUR STYLE</p>
+            <h3 class="text-4xl font-black uppercase">อาหาร</h3>
+        
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <nuxt-link to="/category/Men" class="relative h-[450px] rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
-            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+            <img src="https://img.kapook.com/u/2015/surauch/cooking1/soybean%20milk-2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
-              <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">Men</h2>
-              <span class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">Shop Now →</span>
+              <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">น้ำ</h2>
+              <span class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0"> สั่งเลย →</span>
             </div>
           </nuxt-link>
 
           <nuxt-link to="/category/Women" class="relative h-[450px] rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
-          <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <img src="https://finance.hcu.ac.th/wp-content/uploads/2016/10/deep-fried-dough-stick.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
-            <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">Women</h2>
+            <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">ปลาท่องโก๋</h2>
             <span class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">
-              Shop Now →
+              สั่งเลย →
             </span>
           </div>
         </nuxt-link>
 
         <nuxt-link to="/category/New" class="relative h-[450px] rounded-2xl overflow-hidden group cursor-pointer shadow-lg">
-          <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+          <img src="https://img.wongnai.com/p/400x0/2021/08/17/5dc3f5a0dc0846a380e8ee8b9a5c6867.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
-            <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">New</h2>
+            <h2 class="text-white text-5xl font-black uppercase tracking-tighter mb-2">ของแนะนำ</h2>
             <span class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">
-              Shop Now →
+             สั่งเลย →
             </span>
           </div>
         </nuxt-link>

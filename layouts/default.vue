@@ -6,14 +6,8 @@
         
         <div class="flex items-center gap-8">
           <nuxt-link to="/" class="text-2xl font-black italic tracking-tighter uppercase flex items-center gap-2">
-            CATWALK <span class="text-xs bg-black text-white px-2 py-1 rounded-sm not-italic tracking-normal">TH</span>
+            K <span class="text-xs bg-black text-white px-2 py-1 rounded-sm not-italic tracking-normal">หน้า มอ</span>
           </nuxt-link>
-          
-          <div class="hidden md:flex space-x-6 text-sm font-bold uppercase tracking-wide text-gray-500">
-            <nuxt-link to="/" class="hover:text-black transition">New Arrivals</nuxt-link>
-            <nuxt-link to="/category/Men" class="hover:text-black transition">Men</nuxt-link>
-            <nuxt-link to="/category/Women" class="hover:text-black transition">Women</nuxt-link>
-          </div>
         </div>
 
         <div class="flex items-center gap-6">
@@ -32,7 +26,7 @@
               <span class="hidden md:block">{{ user.email.split('@')[0] }}</span>
               
               <svg 
-                xmlns="http://www.w3.org/2000/svg" 
+                xmlns="https://i.ytimg.com/vi/jXxK0fflpGw/maxresdefault.jpg" 
                 class="h-4 w-4 text-gray-400 transition transform"
                 :class="{ 'rotate-180': isMenuOpen }"
                 fill="none" viewBox="0 0 24 24" stroke="currentColor"

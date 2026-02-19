@@ -77,10 +77,10 @@
             <input v-model="newProduct.name" required placeholder="Product Name" class="border p-3 rounded focus:outline-none focus:border-black">
             <input v-model="newProduct.price" required type="number" placeholder="Price (THB)" class="border p-3 rounded focus:outline-none focus:border-black">
             <select v-model="newProduct.category" required class="border p-3 rounded focus:outline-none focus:border-black">
-              <option disabled value="">Select Category</option>
-              <option>Men</option>
-              <option>Women</option>
-              <option>Accessories</option>
+              <option disabled value="">เลือกหมวดหมู่</option>
+              <option>น้ำเต้าหู้</option>
+              <option>ปลาท่องโก๋</option>
+              <option>อาหารแนะนำ</option>
             </select>
             
             <input 

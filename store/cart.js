@@ -4,7 +4,13 @@ export const state = () => ({
 
 export const getters = {
   totalItems: state => state.items.length,
-  totalPrice: state => state.items.reduce((total, item) => total + item.price, 0)
+  // ปรับปรุงการคำนวณราคารวมให้ปลอดภัยขึ้น (รองรับ Number/String)
+  totalPrice: state => {
+    return state.items.reduce((total, item) => {
+      const price = Number(item.price) || 0
+      return total + price
+    }, 0)
+  }
 }
 
 export const mutations = {
@@ -23,114 +29,117 @@ export const mutations = {
 }
 
 export const actions = {
-  // 1. โหลดตะกร้า (Load Cart)
+  // 1. โหลดตะกร้า
   async fetchCart({ commit }) {
-    const { data: { user } } = await this.$supabase.auth.getUser()
-    
-    if (!user) {
-      // ถ้าไม่ได้ล็อกอิน ไม่ต้องดึงจาก Database (ใช้ Local เดิม)
-      return 
-    }
+    try {
+      const { data: { user } } = await this.$supabase.auth.getUser()
+      if (!user) return 
 
-    // ดึงข้อมูลจากตาราง cart_items
-    const { data, error } = await this.$supabase
-      .from('cart_items')
-      .select('*, products(*)') 
-    
-    if (error) {
-      console.error('Error fetching cart:', error)
-      return
-    }
-
-    // จัด Format ให้ตรงกับหน้าเว็บ
-    const formattedItems = data.map(item => ({
-      cart_id: item.id,
-      product_id: item.products.id,
-      name: item.products.name,
-      price: item.products.price,
-      image_url: item.products.image_url,
-      size: item.size,
-      category: item.products.category
-    }))
-
-    commit('SET_ITEMS', formattedItems)
-  },
-
-  // 2. เพิ่มสินค้า (Add Item)
-  async addItem({ commit }, item) {
-    const { data: { user } } = await this.$supabase.auth.getUser()
-
-    // A. กรณี Guest (ยังไม่ล็อกอิน) -> เก็บในเครื่อง
-    if (!user) {
-      commit('ADD_ITEM_LOCAL', item)
-      return
-    }
-
-    // B. กรณี User (ล็อกอินแล้ว) -> บันทึกลง Supabase
-    const { data, error } = await this.$supabase
-      .from('cart_items')
-      .insert({
-        user_id: user.id,
-        product_id: item.id,
-        size: item.size,
-        quantity: 1
-      })
-      .select()
-
-    if (error) {
-      this.$swal.fire({ icon: 'error', title: 'Error', text: error.message })
-      return
-    }
-
-    // อัปเดตหน้าเว็บทันที
-    const newItem = { 
-      ...item, 
-      cart_id: data[0].id,
-      product_id: item.id 
-    }
-    commit('ADD_ITEM_LOCAL', newItem)
-  },
-
-  // 3. ลบสินค้า (Remove Item)
-  async removeItem({ commit, state }, index) {
-    const item = state.items[index]
-    const { data: { user } } = await this.$supabase.auth.getUser()
-
-    // A. กรณี Guest
-    if (!user) {
-      commit('REMOVE_ITEM_LOCAL', index)
-      return
-    }
-
-    // B. กรณี User -> ลบจาก Database
-    if (item.cart_id) {
-      const { error } = await this.$supabase
+      const { data, error } = await this.$supabase
         .from('cart_items')
-        .delete()
-        .eq('id', item.cart_id)
+        .select('*, products(*)') 
+      
+      if (error) throw error
 
-      if (error) {
-        console.error('Error deleting item:', error)
+      // ตรวจสอบว่ามีข้อมูลสินค้ากลับมาจริงไหมก่อน Map
+      const formattedItems = data.filter(item => item.products).map(item => ({
+        cart_id: item.id,
+        product_id: item.products.id,
+        name: item.products.name,
+        price: item.products.price,
+        image_url: item.products.image_url,
+        size: item.size,
+        category: item.products.category
+      }))
+
+      commit('SET_ITEMS', formattedItems)
+    } catch (error) {
+      console.error('Fetch Cart Error:', error.message)
+    }
+  },
+
+  // 2. เพิ่มสินค้า (แก้ไขปัญหา Error 400)
+  async addItem({ commit }, item) {
+    try {
+      const { data: { user } } = await this.$supabase.auth.getUser()
+
+      if (!user) {
+        commit('ADD_ITEM_LOCAL', item)
         return
       }
-    }
 
-    commit('REMOVE_ITEM_LOCAL', index)
+      // แก้ไข: บังคับ Data Type ให้ตรงกับที่ Database ต้องการ
+      const { data, error } = await this.$supabase
+  .from('cart_items')
+  .insert({
+    user_id: user.id, // ต้องส่งค่านี้ไปด้วยเพื่อให้ตรงกับ Policy
+    product_id: Number(item.id),
+    size: String(item.size),
+    quantity: 1
+  })
+        .select()
+
+      if (error) throw error
+
+      const newItem = { 
+        ...item, 
+        cart_id: data[0].id,
+        product_id: item.id 
+      }
+      commit('ADD_ITEM_LOCAL', newItem)
+      
+      // การเรียก swal ใน Vuex ต้องใช้ window.$nuxt
+      if (window.$nuxt && window.$nuxt.$swal) {
+        window.$nuxt.$swal.fire({ icon: 'success', title: 'เพิ่มลงตะกร้าแล้ว', timer: 1000, showConfirmButton: false })
+      }
+    } catch (error) {
+      console.error('Add Item Error:', error)
+      if (window.$nuxt && window.$nuxt.$swal) {
+        window.$nuxt.$swal.fire({ icon: 'error', title: 'ไม่สามารถเพิ่มสินค้าได้', text: error.message })
+      }
+    }
   },
 
-  // 4. ล้างตะกร้า (Clear Cart) - ใช้ตอนจ่ายเงินเสร็จ หรือ Logout
-  async clearCart({ commit }) {
-    const { data: { user } } = await this.$supabase.auth.getUser()
+  // 3. ลบสินค้าทีละชิ้น
+  async removeItem({ commit, state }, index) {
+    try {
+      const item = state.items[index]
+      const { data: { user } } = await this.$supabase.auth.getUser()
 
-    // ถ้าเป็น User ล็อกอิน -> ต้องลบข้อมูลใน Database ด้วย
-    if (user) {
-      await this.$supabase
-        .from('cart_items')
-        .delete()
-        .eq('user_id', user.id) // ลบทุกรายการของ User คนนี้
+      if (user && item.cart_id) {
+        const { error } = await this.$supabase
+          .from('cart_items')
+          .delete()
+          .eq('id', item.cart_id)
+
+        if (error) throw error
+      }
+
+      commit('REMOVE_ITEM_LOCAL', index)
+    } catch (error) {
+      console.error('Remove Item Error:', error.message)
     }
+  },
 
-    // ล้างหน้าเว็บ
-    commit('CLEAR_CART')
+  // 4. ล้างตะกร้า (เรียกใช้หลัง Checkout หรือ Logout)
+  async clearCart({ commit }) {
+    try {
+      const { data: { user } } = await this.$supabase.auth.getUser()
+
+      if (user) {
+        // ล้างใน Database โดยอ้างอิง user_id
+        const { error } = await this.$supabase
+          .from('cart_items')
+          .delete()
+          .eq('user_id', user.id)
+        
+        if (error) throw error
+      }
+
+      // ล้างข้อมูลใน Vuex State ทันที
+      commit('CLEAR_CART')
+    } catch (error) {
+      console.error('Clear Cart Error:', error.message)
+    }
   }
 }
