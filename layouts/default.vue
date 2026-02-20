@@ -56,7 +56,7 @@
                 @click.native="isMenuOpen = false"
                 class="block px-4 py-2 text-sm text-blue-600 font-bold bg-blue-50 hover:bg-blue-100 transition flex items-center gap-2 mb-1"
               >
-                ⚡ Admin Dashboard
+                ⚡ เจ้าของร้าน
               </nuxt-link>
 
               <nuxt-link 
@@ -64,26 +64,21 @@
                 @click.native="isMenuOpen = false"
                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition flex items-center gap-2"
               >
-                📦 My Orders
+                📦 ออเดอร์ของฉัน
               </nuxt-link>
-              
-              <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition flex items-center gap-2">
-                ❤️ Wishlist
-              </a>
-
-              <div class="border-t border-gray-50 mt-2 pt-2">
+   <div class="border-t border-gray-50 mt-2 pt-2">
                 <button 
                   @click="handleLogout" 
                   class="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50 transition flex items-center gap-2 font-bold"
                 >
-                  🚪 Logout
+                  🚪 ออกจากระบบ
                 </button>
               </div>
             </div>
           </div>
 
           <nuxt-link v-else to="/login" class="text-sm font-bold bg-black text-white px-5 py-2 rounded-full hover:bg-gray-800 transition shadow-md">
-            Login
+            เข้าสู่ระบบ
           </nuxt-link>
 
           <nuxt-link to="/cart" class="relative hover:text-gray-500 flex items-center group">
@@ -109,17 +104,16 @@
     <footer class="bg-black text-white pt-16 pb-8 border-t border-gray-800 mt-auto">
       <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
         <div class="md:col-span-2">
-          <h2 class="text-2xl font-black italic tracking-tighter uppercase mb-4">CATWALK</h2>
+          <h2 class="text-2xl font-black italic tracking-tighter uppercase mb-4">โก๋หน้ามอ</h2>
           <p class="text-gray-400 max-w-sm leading-relaxed text-sm">
-            The destination for limited sneakers and streetwear. Authentic products only.
+        แทนคำขอบคุณด้วยความอร่อย
           </p>
         </div>
         <div>
           <h4 class="font-bold uppercase mb-6 text-gray-200 text-sm tracking-widest">Shop</h4>
           <ul class="space-y-3 text-gray-400 text-sm">
-            <li><nuxt-link to="/" class="hover:text-white transition">New Arrivals</nuxt-link></li>
-            <li><nuxt-link to="/category/Men" class="hover:text-white transition">Men</nuxt-link></li>
-            <li><nuxt-link to="/category/Women" class="hover:text-white transition">Women</nuxt-link></li>
+            <li><nuxt-link to="/category/Men" class="hover:text-white transition">เมนูแนะนำ</nuxt-link></li>
+            <li><nuxt-link to="/category/Women" class="hover:text-white transition">ปล่าท่องโก๋</nuxt-link></li>
           </ul>
         </div>
         <div>

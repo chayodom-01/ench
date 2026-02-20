@@ -1,6 +1,6 @@
 <template>
   <div class="container mx-auto px-4 py-10">
-    <h1 class="text-3xl font-black mb-8">SHOPPING BAG</h1>
+    <h1 class="text-3xl font-black mb-8">ตะกร้าสินค้า</h1>
 
     <div v-if="cartItems.length === 0" class="text-center py-20 bg-gray-50 rounded-lg">
       <p class="text-xl text-gray-500 mb-6">ไม่มีสินค้าในตะกร้า</p>
@@ -22,7 +22,7 @@
               <h3 class="font-bold text-lg">{{ item.name }}</h3>
               <p class="font-medium">฿{{ item.price.toLocaleString() }}</p>
             </div>
-            <p class="text-gray-500 text-sm">Size: US {{ item.size }}</p>
+            <p class="text-gray-500 text-sm"> {{ item.size }}</p>
             <p class="text-gray-500 text-sm">{{ item.category }}</p>
             
             <button 
@@ -36,17 +36,17 @@
       </div>
 
       <div class="bg-gray-50 p-6 rounded-xl h-fit">
-        <h2 class="text-xl font-bold mb-4">Summary</h2>
+        <h2 class="text-xl font-bold mb-4">ผลสรุป</h2>
         <div class="flex justify-between mb-2">
-          <span class="text-gray-600">Subtotal</span>
+          <span class="text-gray-600">ผลรวมย่อย</span>
           <span class="font-medium">฿{{ totalPrice.toLocaleString() }}</span>
         </div>
         <div class="flex justify-between mb-4">
-          <span class="text-gray-600">Shipping</span>
-          <span class="text-green-600 font-medium">Free</span>
+          <span class="text-gray-600">การส่งสินค้า</span>
+          <span class="text-green-600 font-medium">ฟรี</span>
         </div>
         <div class="border-t pt-4 flex justify-between mb-6">
-          <span class="text-xl font-bold">Total</span>
+          <span class="text-xl font-bold">ยอดรวม</span>
           <span class="text-xl font-bold">฿{{ totalPrice.toLocaleString() }}</span>
         </div>
         
@@ -55,7 +55,7 @@
           :disabled="loading"
           class="block w-full bg-black text-white text-center py-4 rounded-full font-bold hover:bg-gray-800 transition disabled:bg-gray-400"
         >
-          {{ loading ? 'Processing...' : 'Checkout' }}
+          {{ loading ? 'Processing...' : 'ยืนยันการสั่งซื้อ' }}
         </button>
       </div>
 

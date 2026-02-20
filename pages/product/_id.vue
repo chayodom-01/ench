@@ -16,36 +16,21 @@
         </div>
 
         <div>
-          <p class="text-sm text-gray-500 mb-2">{{ product.category }}'s Shoes</p>
+          <p class="text-sm text-gray-500 mb-2">{{ product.category }}</p>
           <h1 class="text-4xl font-black mb-4">{{ product.name }}</h1>
           <p class="text-2xl font-bold mb-6">฿{{ product.price.toLocaleString() }}</p>
 
           <p class="text-gray-600 mb-8 leading-relaxed">
-            {{ product.description || 'รองเท้าดีไซน์สุดล้ำ ใส่สบาย พร้อมลุยทุกสถานการณ์ ผลิตจากวัสดุคุณภาพสูง...' }}
+            {{ product.description || 'ไม่มีรายละเอียดสินค้า' }}
           </p>
 
-          <div class="mb-8">
-            <h3 class="font-bold mb-3">Select Size</h3>
-            <div class="grid grid-cols-4 gap-2">
-              <button 
-                v-for="size in [7, 8, 9, 10, 11, 12]" 
-                :key="size" 
-                @click="selectedSize = size"
-                :class="[
-                  'border py-3 rounded transition', 
-                  selectedSize === size ? 'bg-black text-white border-black' : 'hover:border-black hover:bg-gray-50 bg-white'
-                ]"
-              >
-                US {{ size }}
-              </button>
-            </div>
-          </div>
+      
 
           <button 
             @click="addToCart"
             class="w-full bg-black text-white py-4 rounded-full font-bold text-lg hover:bg-gray-800 transition transform active:scale-95 shadow-lg"
           >
-            Add to Cart
+            เพิ่มเข้าตะกร้า
           </button>
         </div>
       </div>
@@ -71,27 +56,10 @@ export default {
     }
   },
 
-  // 2. ตัวแปร State
-  data() {
-    return {
-      selectedSize: null
-    }
-  },
 
   // 3. ฟังก์ชันการทำงาน
   methods: {
     addToCart() {
-      // แจ้งเตือนถ้าลืมเลือกไซส์ (SweetAlert2)
-      if (!this.selectedSize) {
-        this.$swal.fire({
-          icon: 'warning',
-          title: 'ลืมอะไรไปรึเปล่า?',
-          text: 'กรุณาเลือกไซส์ก่อนกดสั่งซื้อนะครับ',
-          confirmButtonColor: '#000000'
-        })
-        return
-      }
-      
       const item = {
         ...this.product,
         size: this.selectedSize

@@ -20,11 +20,11 @@
             <p class="font-mono text-sm">#{{ order.id }}</p>
           </div>
           <div>
-            <p class="text-xs text-gray-500 uppercase font-bold">Date</p>
+            <p class="text-xs text-gray-500 uppercase font-bold">วันที่สั่งซื้อ</p>
             <p class="text-sm">{{ formatDate(order.created_at) }}</p>
           </div>
           <div>
-            <p class="text-xs text-gray-500 uppercase font-bold">Total</p>
+            <p class="text-xs text-gray-500 uppercase font-bold">ผลรวม</p>
             <p class="font-bold">฿{{ (order.total_amount || 0).toLocaleString() }}</p>
           </div>
           
@@ -42,7 +42,7 @@
               
               <div class="flex-1">
                 <h4 class="font-bold text-sm">{{ item.name }}</h4>
-                <p class="text-xs text-gray-500">Size: US {{ item.size }}</p>
+                <p class="text-xs text-gray-500">{{ item.size }}</p>
                 <p class="text-sm font-medium mt-1">฿{{ (item.price || 0).toLocaleString() }}</p>
               </div>
             </div>

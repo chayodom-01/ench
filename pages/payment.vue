@@ -4,7 +4,7 @@
     <p class="text-gray-500 mb-8">กรุณาสแกน QR Code เพื่อชำระเงิน</p>
 
     <div class="bg-white p-6 rounded-2xl shadow-lg border inline-block mb-8">
-      <img src="/pays.png" alt="Payment QR Code" class="w-full max-w-[280px] mx-auto rounded-lg border" />
+      <img src="/pay.jpg" alt="Payment QR Code" class="w-full max-w-[280px] mx-auto rounded-lg border" />
       
       <div class="mt-6 pt-4 border-t">
         <p class="text-gray-500 text-sm">ยอดชำระทั้งหมด</p>

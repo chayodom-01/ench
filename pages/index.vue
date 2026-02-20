@@ -26,37 +26,7 @@
       </div>
     </header>
 
-    <section class="relative w-full h-[300px] md:h-[500px] bg-black overflow-hidden">
-      <img 
-        src="/nike-banner.gif" 
-        alt="Nike Campaign" 
-        class="w-full h-full object-cover object-center"
-      />
-      <div class="absolute inset-0 bg-black/20 flex flex-col justify-center items-start p-10 md:p-20">
-        <h3 class="text-white text-3xl md:text-5xl font-black italic uppercase tracking-tighter">
-          Just Move It.
-        </h3>
-        <p class="text-white/80 mt-2 font-medium">New GIF Collection available now</p>
-      </div>
-    </section>
-    <div class="bg-black text-white py-16 border-b border-gray-800">
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center divide-y md:divide-y-0 md:divide-x divide-gray-800">
-          <div class="px-4 py-4 space-y-3">
-            <h3 class="font-black text-xl tracking-widest uppercase">Free Shipping</h3>
-            <p class="text-gray-500 text-sm font-light">ส่งฟรีทุกออเดอร์ ไม่มีขั้นต่ำ</p>
-          </div>
-          <div class="px-4 py-4 space-y-3">
-            <h3 class="font-black text-xl tracking-widest uppercase">Original 100%</h3>
-            <p class="text-gray-500 text-sm font-light">สินค้าลิขสิทธิ์แท้ มีใบรับประกัน</p>
-          </div>
-          <div class="px-4 py-4 space-y-3">
-            <h3 class="font-black text-xl tracking-widest uppercase">7 Days Return</h3>
-            <p class="text-gray-500 text-sm font-light">เปลี่ยน/คืนสินค้าได้ภายใน 7 วัน</p>
-          </div>
-        </div>
-      </div>
-    </div>
+
 
     <main class="container mx-auto px-4 py-16">
       <section id="category-section" class="mb-24">
@@ -99,8 +69,8 @@
       </section>
 
       <div class="flex items-end justify-between mb-10">
-        <h3 class="text-3xl font-black uppercase">Trending Now 🔥</h3>
-        <a href="#" class="hidden md:block text-sm font-bold border-b-2 border-black hover:text-gray-600 transition">View All</a>
+        <h3 class="text-3xl font-black uppercase">อาหารมาแรง 🔥</h3>
+        <a href="#" class="hidden md:block text-sm font-bold border-b-2 border-black hover:text-gray-600 transition">ดูทั้งหมด</a>
       </div>
 
       <div v-if="$fetchState.pending" class="text-center py-20">
@@ -136,7 +106,7 @@
 
     <section class="bg-yellow-400 py-16 px-4">
       <div class="max-w-2xl mx-auto text-center">
-        <h3 class="text-3xl font-black mb-4 uppercase">Don't Miss Out</h3>
+        <h3 class="text-3xl font-black mb-4 uppercase">อย่าเพิ่งปิดไป</h3>
         <p class="text-lg font-medium mb-8">สมัครสมาชิกรับส่วนลด 10% สำหรับออเดอร์แรก และข่าวสารสินค้าใหม่ก่อนใคร</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full border-none focus:ring-2 focus:ring-black outline-none" />

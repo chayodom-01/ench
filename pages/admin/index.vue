@@ -44,7 +44,7 @@
                   <p class="font-bold text-sm">{{ order.customer_name }}</p>
                   <p class="text-xs text-gray-400">{{ formatDate(order.created_at) }}</p>
                 </td>
-                <td class="px-6 py-4 font-bold">฿{{ order.total_price.toLocaleString() }}</td>
+               <td class="px-6 py-4 font-bold">฿{{ order.total_amount?.toLocaleString() || 0 }}</td>
                 <td class="px-6 py-4">
                   <span :class="getStatusColor(order.status)" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-sm">
                     {{ order.status }}
@@ -56,12 +56,12 @@
                     @click="updateOrderStatus(order.id, 'shipped')" 
                     class="bg-black text-white text-xs px-4 py-2 rounded-full font-bold hover:bg-gray-800 transition transform hover:scale-105 shadow-md"
                   >
-                    Ship It 🚚
+                    อนุมัติออเดอร์
                   </button>
                   <span v-else-if="order.status === 'shipped'" class="text-xs text-green-600 font-bold flex items-center justify-center gap-1">
                     Done ✅
                   </span>
-                  <span v-else class="text-xs text-gray-400 italic">Waiting...</span>
+                  <span v-else class="text-xs text-gray-400 italic">รอซักครู่</span>
                 </td>
               </tr>
             </tbody>
@@ -101,7 +101,7 @@
           <div v-for="product in products" :key="product.id" class="bg-white p-4 rounded-xl shadow-sm border group relative hover:shadow-md transition">
             <img :src="product.image_url" class="w-full h-40 object-cover rounded-md mb-2 bg-gray-100">
             <h4 class="font-bold text-sm truncate">{{ product.name }}</h4>
-            <p class="text-gray-500 text-xs">฿{{ product.price.toLocaleString() }}</p>
+            <p class="text-gray-500 text-xs">฿{{ product.price?.toLocaleString() || 0 }}</p>
             <button @click="deleteItem('products', product.id)" class="absolute top-2 right-2 bg-red-500 text-white p-1.5 rounded-full opacity-0 group-hover:opacity-100 transition shadow-md hover:bg-red-600">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
             </button>
